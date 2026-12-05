@@ -55,11 +55,21 @@ a{color:inherit;text-decoration:none}
 /* Hero */
 .hero{padding-top:calc(40px + env(safe-area-inset-top,0px));display:grid;gap:24px}
 .avatar{position:relative;width:min(68vw,264px);aspect-ratio:1;margin-top:8px}
-.avatar .shape{position:absolute;inset:0;background:var(--primary);clip-path:url(#cookie);
-  transition:transform .8s var(--spring);cursor:pointer;border:0;width:100%;height:100%}
+.avatar .shape{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;overflow:hidden;
+  background:var(--primary-container);clip-path:url(#cookie);cursor:pointer;
+  transition:transform .35s var(--spring)}
+.avatar .shape:active{transform:scale(.97)}
 .avatar .shape img{width:100%;height:100%;object-fit:cover;display:block}
-.avatar .letter{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
-  color:var(--on-primary);font-size:clamp(5rem,26vw,8.5rem);font-weight:900;font-stretch:130%;line-height:1}
+/* Lớp mờ nhẹ + tối dần về phía dưới để chữ trắng dễ đọc */
+.avatar .scrim{position:absolute;left:0;right:0;bottom:0;height:52%;
+  background:linear-gradient(to top,rgba(0,0,0,.52),rgba(0,0,0,.24) 55%,transparent);
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+  -webkit-mask-image:linear-gradient(to top,#000 55%,transparent);
+  mask-image:linear-gradient(to top,#000 55%,transparent)}
+.avatar .cap{position:absolute;left:24%;bottom:24%;display:block;text-align:left;color:#fff;
+  line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.avatar .cap b{display:block;font-size:1.25rem;font-weight:800;font-stretch:120%}
+.avatar .cap small{display:block;font-size:.8125rem;font-weight:500;opacity:.92}
 .avatar .dot{position:absolute;right:-6%;bottom:2%;width:34%;aspect-ratio:1;border-radius:50%;
   background:var(--secondary-container);display:grid;place-items:center;color:var(--on-secondary-container);
   box-shadow:0 0 0 6px var(--surface)}
@@ -161,11 +171,11 @@ footer{padding:40px 0 8px;color:var(--on-surface-variant);font-size:.875rem;text
 <main>
   <header class="hero" id="home">
     <div class="avatar">
-      <button class="shape" id="shape" aria-label="Đổi hình khối"></button>
-      <!-- Muốn dùng ảnh thật: thay nút trên bằng
-           <button class="shape" id="shape"><img src="avatar.jpg" alt="ZuanHinh"></button>
-           và xoá thẻ .letter bên dưới -->
-      <div class="letter" aria-hidden="true">Z</div>
+      <button class="shape" id="shape" aria-label="Đổi hình khối">
+        <img src="avatar.jpg" alt="Ảnh đại diện của ZuanHinh" width="720" height="720" decoding="async">
+        <span class="scrim"></span>
+        <span class="cap"><b>ZuanHinh</b><small>Android &amp; ROM</small></span>
+      </button>
       <div class="dot"><svg class="i"><use href="#i-phone"/></svg></div>
     </div>
     <h1>Zuan<wbr>Hinh</h1>
@@ -247,10 +257,9 @@ footer{padding:40px 0 8px;color:var(--on-surface-variant);font-size:.875rem;text
   var shapes=defs.map(pts), cur=0, from=shapes[0];
   function draw(p){path.setAttribute('d','M'+p.map(function(q){return q[0].toFixed(4)+','+q[1].toFixed(4)}).join('L')+'Z');}
   draw(shapes[0]);
-  var rot=0, reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   shape.addEventListener('click',function(){
     var to=shapes[(cur=(cur+1)%shapes.length)], a=from, t0=null;
-    rot+=40; shape.style.transform='rotate('+rot+'deg)';
     if(reduce){draw(to);from=to;return;}
     function ease(x){var c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);}
     function step(ts){
