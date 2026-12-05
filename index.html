@@ -53,29 +53,27 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--primary);outline-offset:3px}
 
 /* Hero */
-.hero{padding-top:calc(40px + env(safe-area-inset-top,0px));display:grid;gap:24px}
-.avatar{position:relative;width:min(68vw,264px);aspect-ratio:1;margin-top:8px}
+.hero{display:grid;gap:24px}
+/* Điện thoại: ảnh vuông 1:1 tràn hết chiều ngang màn hình */
+.avatar{position:relative;width:calc(100% + 40px);margin:0 -20px;aspect-ratio:1}
 .avatar .shape{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;overflow:hidden;
-  background:var(--primary-container);clip-path:url(#cookie);cursor:pointer;
+  background:var(--primary-container);border-radius:0 0 48px 48px;cursor:pointer;
   transition:transform .35s var(--spring)}
 .avatar .shape:active{transform:scale(.97)}
 .avatar .shape img{width:100%;height:100%;object-fit:cover;display:block}
 /* Lớp mờ nhẹ + tối dần về phía dưới để chữ trắng dễ đọc */
-.avatar .scrim{position:absolute;left:0;right:0;bottom:0;height:52%;
+.avatar .scrim{position:absolute;left:0;right:0;bottom:0;height:42%;
   background:linear-gradient(to top,rgba(0,0,0,.52),rgba(0,0,0,.24) 55%,transparent);
   -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
   -webkit-mask-image:linear-gradient(to top,#000 55%,transparent);
   mask-image:linear-gradient(to top,#000 55%,transparent)}
-.avatar .cap{position:absolute;left:24%;bottom:24%;display:block;text-align:left;color:#fff;
+.avatar .cap{position:absolute;left:24px;bottom:28px;display:block;text-align:left;color:#fff;
   line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.45)}
-.avatar .cap b{display:block;font-size:1.25rem;font-weight:800;font-stretch:120%}
-.avatar .cap small{display:block;font-size:.8125rem;font-weight:500;opacity:.92}
-.avatar .dot{position:absolute;right:-6%;bottom:2%;width:34%;aspect-ratio:1;border-radius:50%;
-  background:var(--secondary-container);display:grid;place-items:center;color:var(--on-secondary-container);
-  box-shadow:0 0 0 6px var(--surface)}
-.avatar .dot svg{width:44%;height:44%}
+.avatar .cap b{display:block;font-size:2rem;font-weight:800;font-stretch:120%}
+.avatar .cap small{display:block;font-size:1rem;font-weight:500;opacity:.92}
 h1{font-size:clamp(3.4rem,17vw,6.5rem);font-weight:850;font-stretch:125%;line-height:.95;letter-spacing:-.03em;
   color:var(--on-surface);overflow-wrap:anywhere}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tagline{font-size:1.25rem;font-weight:400;color:var(--on-surface-variant);max-width:30ch}
 
 /* Connected button group */
@@ -141,12 +139,18 @@ footer{padding:40px 0 8px;color:var(--on-surface-variant);font-size:.875rem;text
   .hero>*:nth-child(2){animation-delay:.08s}
   .hero>*:nth-child(3){animation-delay:.16s}
   .hero>*:nth-child(4){animation-delay:.24s}
+  .hero>.avatar{animation-name:fade;animation-duration:.6s;animation-timing-function:ease-out}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
   @keyframes in{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media (min-width:640px){
-  .hero{grid-template-columns:auto 1fr;column-gap:40px;align-items:end}
-  .hero .avatar{grid-row:1/4}
+  .hero{padding-top:calc(40px + env(safe-area-inset-top,0px));grid-template-columns:auto 1fr;column-gap:40px;align-items:end}
+  .hero .avatar{grid-row:1/4;width:264px;margin:8px 0 0}
+  .avatar .shape{clip-path:url(#cookie);border-radius:0}
+  .avatar .cap{left:24%;bottom:24%}
+  .avatar .cap b{font-size:1.25rem}
+  .avatar .cap small{font-size:.8125rem}
   .projects{grid-template-columns:1fr 1fr}
   .proj:nth-child(3){grid-column:1/-1}
 }
@@ -176,9 +180,8 @@ footer{padding:40px 0 8px;color:var(--on-surface-variant);font-size:.875rem;text
         <span class="scrim"></span>
         <span class="cap"><b>ZuanHinh</b><small>Android &amp; ROM</small></span>
       </button>
-      <div class="dot"><svg class="i"><use href="#i-phone"/></svg></div>
     </div>
-    <h1>Zuan<wbr>Hinh</h1>
+    <h1 class="sr">ZuanHinh</h1>
     <p class="tagline">Mày mò Android, ROM và những thứ chạy được trên điện thoại.</p>
     <div class="group">
       <a class="btn filled" href="https://github.com/ZuanHinh"><svg class="i"><use href="#i-github"/></svg>GitHub</a>
