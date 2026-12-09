@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZuanHinh</title>
-<meta name="description" content="Trang bio của ZuanHinh: Android, ROM và những thứ chạy được trên điện thoại.">
+<meta name="description" content="ZuanHinh: Android, ROM and things that run on phones.">
 <meta name="theme-color" content="#F8FAFD" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%B1%3C/text%3E%3C/svg%3E">
@@ -32,56 +32,51 @@
   }
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{
-  font-family:"Google Sans Flex",system-ui,sans-serif;
-  background:var(--surface);color:var(--on-surface);
-  line-height:1.55;-webkit-font-smoothing:antialiased;
-  padding-bottom:calc(48px + env(safe-area-inset-bottom,0px));
-}
-main{max-width:720px;margin:0 auto;padding:0 20px}
-section{padding-top:28px}
+html{scroll-behavior:smooth}
+body{font-family:"Google Sans Flex",system-ui,sans-serif;background:var(--surface);color:var(--on-surface);
+  line-height:1.55;-webkit-font-smoothing:antialiased}
 svg.i{width:24px;height:24px;fill:currentColor;flex:none}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* Hero */
-.hero{display:grid;gap:24px}
-/* Điện thoại: ảnh vuông 1:1 tràn hết chiều ngang màn hình */
-.avatar{position:relative;width:calc(100% + 40px);margin:0 -20px;aspect-ratio:1}
-.avatar .shape{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;overflow:hidden;
-  background:var(--primary-container);border-radius:0 0 48px 48px;cursor:pointer;
-  transition:transform .35s var(--spring)}
-.avatar .shape:active{transform:scale(.97)}
+/* Ảnh bìa: tràn màn hình, vuông 1:1, không bo góc */
+.cover{position:relative}
+.avatar{position:relative;width:100%;aspect-ratio:1}
+.avatar .shape{position:absolute;inset:0;width:100%;height:100%;display:block;padding:0;border:0;overflow:hidden;
+  background:var(--primary-container);cursor:pointer}
 .avatar .shape img{width:100%;height:100%;object-fit:cover;display:block}
-/* Lớp mờ nhẹ + tối dần về phía dưới để chữ trắng dễ đọc */
-.avatar .scrim{position:absolute;left:0;right:0;bottom:0;height:42%;
+.avatar .scrim{position:absolute;left:0;right:0;bottom:0;height:50%;
   background:linear-gradient(to top,rgba(0,0,0,.52),rgba(0,0,0,.24) 55%,transparent);
   -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
   -webkit-mask-image:linear-gradient(to top,#000 55%,transparent);
   mask-image:linear-gradient(to top,#000 55%,transparent)}
-.avatar .cap{position:absolute;left:24px;bottom:28px;display:block;text-align:left;color:#fff;
-  line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.avatar .cap{position:absolute;left:24px;bottom:60px;display:block;text-align:left;color:#fff;
+  text-shadow:0 1px 8px rgba(0,0,0,.45)}
 .avatar .cap b{display:block;font-size:2.6rem;font-weight:850;font-stretch:125%;line-height:.95;letter-spacing:-.03em}
-.avatar .cap small{display:block;font-size:1rem;font-weight:500;opacity:.92}
-h1{font-size:clamp(3.4rem,17vw,6.5rem);font-weight:850;font-stretch:125%;line-height:.95;letter-spacing:-.03em;
-  color:var(--on-surface);overflow-wrap:anywhere}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.tagline{font-size:1.25rem;font-weight:400;color:var(--on-surface-variant);max-width:30ch}
+.avatar .cap small{display:block;margin-top:6px;font-size:1rem;font-weight:500;opacity:.92}
 
-/* Connected button group */
-.group{display:flex;gap:2px;width:max-content;max-width:100%}
-.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 24px;font:inherit;font-size:1rem;font-weight:600;
-  border:0;cursor:pointer;transition:border-radius .35s var(--spring),transform .35s var(--spring),filter .2s}
-.btn:first-child{border-radius:28px 8px 8px 28px}
-.btn:last-child{border-radius:8px 28px 28px 8px}
-.btn:only-child{border-radius:28px}
-.btn:hover{filter:brightness(1.06)}
-.btn:active{transform:scale(.97);border-radius:28px}
-.btn.filled{background:var(--primary);color:var(--on-primary)}
-.btn.tonal{background:var(--secondary-container);color:var(--on-secondary-container)}
+/* Phần nội dung: bo cong hai góc trên, đè lên ảnh */
+.sheet{position:relative;z-index:1;margin-top:-32px;background:var(--surface);border-radius:32px 32px 0 0;
+  padding:24px 20px calc(56px + env(safe-area-inset-bottom,0px))}
 
-/* Cards */
+.sub{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border-radius:28px;
+  background:var(--primary-container);color:var(--on-primary-container);font-size:1.0625rem;font-weight:600;
+  transition:border-radius .35s var(--spring),transform .35s var(--spring),filter .2s}
+.sub:hover{filter:brightness(.97)}
+.sub:active{border-radius:16px;transform:scale(.98)}
+
+.socials{display:flex;gap:8px;margin:12px -20px 0;padding:0 20px;overflow-x:auto;scroll-snap-type:x proximity;
+  scroll-padding-left:20px;scrollbar-width:none}
+.socials::-webkit-scrollbar{display:none}
+.social{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:12px;min-width:172px;padding:14px 18px;
+  border-radius:20px;background:var(--surface-container);transition:border-radius .35s var(--spring),background .2s}
+.social:hover{background:var(--surface-high)}
+.social:active{border-radius:28px}
+.social b{display:block;font-size:.9375rem;font-weight:700;line-height:1.2}
+.social small{display:block;font-size:.8125rem;line-height:1.3;color:var(--on-surface-variant);white-space:nowrap}
+
+section{padding-top:28px}
 h2{font-size:1.9rem;font-weight:750;font-stretch:112%;letter-spacing:-.01em;margin-bottom:14px}
 .card{border-radius:32px;padding:28px}
 .about{background:var(--primary-container);color:var(--on-primary-container);border-radius:48px 32px 48px 32px;font-size:1.125rem}
@@ -99,7 +94,7 @@ h2{font-size:1.9rem;font-weight:750;font-stretch:112%;letter-spacing:-.01em;marg
 .proj:active{transform:scale(.98);border-radius:40px}
 .proj .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .proj h3{font-size:1.35rem;font-weight:700;font-stretch:108%}
-.proj p{color:inherit;opacity:.82}
+.proj p{opacity:.82}
 .proj:nth-child(1) p,.proj:nth-child(3) p{color:var(--on-surface-variant);opacity:1}
 
 .links{display:grid;gap:2px}
@@ -107,32 +102,35 @@ h2{font-size:1.9rem;font-weight:750;font-stretch:112%;letter-spacing:-.01em;marg
   transition:background .2s,border-radius .35s var(--spring)}
 .link:first-child{border-radius:32px 32px 8px 8px}
 .link:last-child{border-radius:8px 8px 32px 32px}
-.link:only-child{border-radius:32px}
 .link:hover{background:var(--surface-high)}
 .link:active{border-radius:32px}
 .link small{display:block;font-weight:400;color:var(--on-surface-variant);font-size:.875rem}
 .link .go{margin-left:auto;color:var(--on-surface-variant)}
 .ico{width:48px;height:48px;border-radius:16px;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;flex:none}
 
-
-/* Single entrance moment */
 @media (prefers-reduced-motion:no-preference){
-  .hero>*{animation:in .9s var(--spring) both}
-  .hero>*:nth-child(2){animation-delay:.08s}
-  .hero>*:nth-child(3){animation-delay:.16s}
-  .hero>*:nth-child(4){animation-delay:.24s}
-  .hero>.avatar{animation-name:fade;animation-duration:.6s;animation-timing-function:ease-out}
+  .cover{animation:fade .6s ease-out both}
+  .sheet{animation:rise .8s var(--spring) .05s both}
   @keyframes fade{from{opacity:0}to{opacity:1}}
-  @keyframes in{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Màn hình rộng: ảnh cookie bên trái (dính khi cuộn), nội dung bên phải */
 @media (min-width:640px){
-  .hero{padding-top:calc(40px + env(safe-area-inset-top,0px));grid-template-columns:auto 1fr;column-gap:40px;align-items:end}
-  .hero .avatar{grid-row:1/4;width:330px;margin:8px 0 0}
-  .avatar .shape{clip-path:url(#cookie);border-radius:0}
+  .page{display:grid;grid-template-columns:330px minmax(0,1fr);gap:48px;max-width:980px;margin:0 auto;
+    padding:calc(48px + env(safe-area-inset-top,0px)) 24px 64px;align-items:start}
+  .cover{position:sticky;top:48px}
+  .avatar{width:330px}
+  .avatar .shape{clip-path:url(#cookie);transition:transform .35s var(--spring)}
+  .avatar .shape:active{transform:scale(.97)}
+  .avatar .scrim{height:42%}
   .avatar .cap{left:24%;bottom:24%}
   .avatar .cap b{font-size:1.75rem}
-  .avatar .cap small{font-size:.8125rem}
+  .avatar .cap small{font-size:.875rem;margin-top:4px}
+  .sheet{margin-top:0;border-radius:0;padding:0;background:none}
+  .socials{margin:12px 0 0;padding:0}
+  section:first-of-type{padding-top:32px}
   .projects{grid-template-columns:1fr 1fr}
   .proj:nth-child(3){grid-column:1/-1}
 }
@@ -140,91 +138,159 @@ h2{font-size:1.9rem;font-weight:750;font-stretch:112%;letter-spacing:-.01em;marg
 </head>
 <body>
 
-<!-- Hình khối "cookie" của Material 3 Expressive, được tạo bằng JS -->
+<!-- Hình khối "cookie" của Material 3 Expressive (dùng trên màn hình rộng) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <clipPath id="cookie" clipPathUnits="objectBoundingBox"><path id="cookiePath" d=""/></clipPath>
   <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5z"/></symbol>
   <symbol id="i-apps" viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></symbol>
 </svg>
 
-<main>
-  <header class="hero" id="home">
+<div class="page">
+  <header class="cover" id="home">
+    <h1 class="sr">ZuanHinh</h1>
     <div class="avatar">
-      <button class="shape" id="shape" aria-label="Đổi hình khối">
-        <img src="avatar.jpg" alt="Ảnh đại diện của ZuanHinh" width="720" height="720" decoding="async">
+      <button class="shape" id="shape" aria-label="ZuanHinh">
+        <img id="photo" src="avatar.jpg" alt="Ảnh đại diện của ZuanHinh" width="720" height="720" decoding="async">
         <span class="scrim"></span>
         <span class="cap"><b>ZuanHinh</b><small>Android &amp; ROM</small></span>
       </button>
     </div>
-    <h1 class="sr">ZuanHinh</h1>
-    <p class="tagline">Mày mò Android, ROM và những thứ chạy được trên điện thoại.</p>
-    <div class="group">
-      <a class="btn filled" href="https://github.com/ZuanHinh"><svg class="i"><use href="#i-github"/></svg>GitHub</a>
-      <a class="btn tonal" href="#projects">Dự án</a>
-    </div>
   </header>
 
-  <section id="about">
-    <h2>Giới thiệu</h2>
-    <div class="card about">
-      <p>Mình thích biến điện thoại thành thứ làm được nhiều hơn nhà sản xuất cho phép: port ứng dụng sang bản Android cũ, sửa lỗi ROM, tự viết công cụ khi chưa có sẵn.</p>
-      <p>Mình làm mọi thứ ngay trên điện thoại, với GitHub Actions và Termux.</p>
-      <div class="chips">
-        <span class="chip">Android</span><span class="chip">ROM &amp; GSI</span><span class="chip">Termux</span>
-        <span class="chip">GitHub Actions</span><span class="chip">Port ứng dụng</span><span class="chip">Camera</span>
+  <main class="sheet">
+    <a class="sub" href="https://www.youtube.com/@ZuanHinh?sub_confirmation=1" target="_blank" rel="noopener">
+      <svg class="i"><use href="#i-add"/></svg><span data-t="sub">Đăng ký kênh trên YouTube</span>
+    </a>
+
+    <div class="socials">
+      <a class="social" href="https://www.tiktok.com/@zuanhinh" target="_blank" rel="noopener">
+        <svg class="i"><use href="#i-tiktok"/></svg>
+        <span><b>TikTok</b><small data-k="tiktok">…</small></span>
+      </a>
+      <a class="social" href="https://www.facebook.com/ZuanHinhOfficial" target="_blank" rel="noopener">
+        <svg class="i"><use href="#i-facebook"/></svg>
+        <span><b>Facebook</b><small data-k="facebook">…</small></span>
+      </a>
+      <a class="social" href="https://www.youtube.com/@ZuanHinhOfficial" target="_blank" rel="noopener">
+        <svg class="i"><use href="#i-youtube"/></svg>
+        <span><b>YouTube</b><small data-k="youtube">…</small></span>
+      </a>
+    </div>
+
+    <section id="about">
+      <h2 data-t="about">Giới thiệu</h2>
+      <div class="card about">
+        <p data-t="a1">Mình thích biến điện thoại thành thứ làm được nhiều hơn nhà sản xuất cho phép: port ứng dụng sang bản Android cũ, sửa lỗi ROM, tự viết công cụ khi chưa có sẵn.</p>
+        <p data-t="a2">Mình làm mọi thứ ngay trên điện thoại, với GitHub Actions và Termux.</p>
+        <div class="chips">
+          <span class="chip">Android</span><span class="chip">ROM &amp; GSI</span><span class="chip">Termux</span>
+          <span class="chip">GitHub Actions</span><span class="chip" data-t="c4">Port ứng dụng</span><span class="chip">Camera</span>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="projects">
-    <h2>Dự án</h2>
-    <div class="projects">
-      <a class="proj" href="https://github.com/ZuanHinh">
-        <div class="top"><svg class="i"><use href="#i-phone"/></svg><svg class="i"><use href="#i-out"/></svg></div>
-        <h3>Live Photo Converter</h3>
-        <p>Chuyển Live Photo của Huawei thành ảnh động để TikTok và Google Photos nhận ra.</p>
-      </a>
-      <a class="proj" href="https://github.com/ZuanHinh">
-        <div class="top"><svg class="i"><use href="#i-code"/></svg><svg class="i"><use href="#i-out"/></svg></div>
-        <h3>Port lên Android 10</h3>
-        <p>Đưa ứng dụng yêu thích về chạy trên Android 10.</p>
-      </a>
-      <a class="proj" href="https://github.com/ZuanHinh">
-        <div class="top"><svg class="i"><use href="#i-apps"/></svg><svg class="i"><use href="#i-out"/></svg></div>
-        <h3>Sửa ROM</h3>
-        <p>Khắc phục camera và đèn pin trên ROM tuỳ biến cho Galaxy M10.</p>
-      </a>
-    </div>
-  </section>
+    <section id="projects">
+      <h2 data-t="projects">Dự án</h2>
+      <div class="projects">
+        <a class="proj" href="https://github.com/ZuanHinh">
+          <div class="top"><svg class="i"><use href="#i-phone"/></svg><svg class="i"><use href="#i-out"/></svg></div>
+          <h3>Live Photo Converter</h3>
+          <p data-t="p1d">Chuyển Live Photo của Huawei thành ảnh động để TikTok và Google Photos nhận ra.</p>
+        </a>
+        <a class="proj" href="https://github.com/ZuanHinh">
+          <div class="top"><svg class="i"><use href="#i-code"/></svg><svg class="i"><use href="#i-out"/></svg></div>
+          <h3 data-t="p2t">Port lên Android 10</h3>
+          <p data-t="p2d">Đưa ứng dụng yêu thích về chạy trên Android 10.</p>
+        </a>
+        <a class="proj" href="https://github.com/ZuanHinh">
+          <div class="top"><svg class="i"><use href="#i-apps"/></svg><svg class="i"><use href="#i-out"/></svg></div>
+          <h3 data-t="p3t">Sửa ROM</h3>
+          <p data-t="p3d">Khắc phục camera và đèn pin trên ROM tuỳ biến cho Galaxy M10.</p>
+        </a>
+      </div>
+    </section>
 
-  <section id="links">
-    <h2>Liên kết</h2>
-    <div class="links">
-      <a class="link" href="https://github.com/ZuanHinh">
-        <span class="ico"><svg class="i"><use href="#i-github"/></svg></span>
-        <span>GitHub<small>github.com/ZuanHinh</small></span>
-        <svg class="i go"><use href="#i-out"/></svg>
-      </a>
-      <a class="link" href="https://github.com/ZuanHinh?tab=repositories">
-        <span class="ico"><svg class="i"><use href="#i-code"/></svg></span>
-        <span>Kho mã nguồn<small>Tất cả repository</small></span>
-        <svg class="i go"><use href="#i-out"/></svg>
-      </a>
-      <!-- Thêm liên kết khác (Telegram, Facebook, email...) bằng cách sao chép một khối <a class="link"> -->
-    </div>
-  </section>
-
-</main>
+    <section id="links">
+      <h2 data-t="links">Liên kết</h2>
+      <div class="links">
+        <a class="link" href="https://github.com/ZuanHinh">
+          <span class="ico"><svg class="i"><use href="#i-github"/></svg></span>
+          <span>GitHub<small>github.com/ZuanHinh</small></span>
+          <svg class="i go"><use href="#i-out"/></svg>
+        </a>
+        <a class="link" href="https://github.com/ZuanHinh?tab=repositories">
+          <span class="ico"><svg class="i"><use href="#i-code"/></svg></span>
+          <span><span data-t="l2t">Kho mã nguồn</span><small data-t="l2d">Tất cả repository</small></span>
+          <svg class="i go"><use href="#i-out"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+</div>
 
 <script>
-/* Hình khối cookie: nội suy giữa các hình bằng lò xo */
+/* Ngôn ngữ: theo thiết bị (tiếng Việt nếu máy đặt tiếng Việt, còn lại tiếng Anh) */
+var L=((navigator.languages&&navigator.languages[0])||navigator.language||'vi').toLowerCase().indexOf('vi')===0?'vi':'en';
+var T={
+  vi:{sub:'Đăng ký kênh trên YouTube',about:'Giới thiệu',
+      a1:'Mình thích biến điện thoại thành thứ làm được nhiều hơn nhà sản xuất cho phép: port ứng dụng sang bản Android cũ, sửa lỗi ROM, tự viết công cụ khi chưa có sẵn.',
+      a2:'Mình làm mọi thứ ngay trên điện thoại, với GitHub Actions và Termux.',c4:'Port ứng dụng',
+      projects:'Dự án',p1d:'Chuyển Live Photo của Huawei thành ảnh động để TikTok và Google Photos nhận ra.',
+      p2t:'Port lên Android 10',p2d:'Đưa ứng dụng yêu thích về chạy trên Android 10.',
+      p3t:'Sửa ROM',p3d:'Khắc phục camera và đèn pin trên ROM tuỳ biến cho Galaxy M10.',
+      links:'Liên kết',l2t:'Kho mã nguồn',l2d:'Tất cả repository',alt:'Ảnh đại diện của ZuanHinh',
+      unit:{tiktok:'follower',facebook:'người theo dõi',youtube:'người đăng ký'}},
+  en:{sub:'Subscribe on YouTube',about:'About',
+      a1:'I like turning phones into something that does more than the manufacturer intended: porting apps to older Android versions, fixing ROM bugs and writing my own tools when none exist.',
+      a2:'I do everything on my phone, with GitHub Actions and Termux.',c4:'App porting',
+      projects:'Projects',p1d:'Converts Huawei Live Photos into motion photos that TikTok and Google Photos recognise.',
+      p2t:'Android 10 ports',p2d:'Bringing favourite apps back to life on Android 10.',
+      p3t:'ROM fixes',p3d:'Fixing the camera and flashlight on a custom ROM for the Galaxy M10.',
+      links:'Links',l2t:'Source code',l2d:'All repositories',alt:'ZuanHinh profile photo',
+      unit:{tiktok:'followers',facebook:'followers',youtube:'subscribers'}}
+};
+(function(){
+  document.documentElement.lang=L;
+  if(L==='vi')return;
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(e){var v=T[L][e.getAttribute('data-t')];if(v)e.textContent=v;});
+  document.getElementById('photo').alt=T[L].alt;
+})();
+
+/* Số người theo dõi: đọc stats.json (do GitHub Actions cập nhật định kỳ) */
+(function(){
+  var keys=['tiktok','facebook','youtube'];
+  function fmt(n){
+    return n<10000?n.toLocaleString(L):new Intl.NumberFormat(L,{notation:'compact',maximumFractionDigits:1}).format(n);
+  }
+  function render(d){
+    keys.forEach(function(k){
+      var el=document.querySelector('[data-k="'+k+'"]');
+      var n=d&&typeof d[k]==='number'?d[k]:null;
+      el.textContent=n===null?'—':fmt(n)+' '+T[L].unit[k];
+    });
+  }
+  function load(){
+    fetch('stats.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(render)
+      .catch(function(){render(null);});
+  }
+  load();
+  setInterval(function(){if(!document.hidden)load();},60000);
+})();
+
+/* Hình khối cookie: nội suy giữa các hình bằng lò xo (hiện trên màn hình rộng) */
 (function(){
   var N=96, path=document.getElementById('cookiePath'), shape=document.getElementById('shape');
   var defs=[[9,.07,.86],[6,.10,.84],[12,.05,.88],[4,.09,.84]];
-  function pts(d){var a=[];for(var i=0;i<N;i++){var t=i/N*Math.PI*2,r=d[2]+d[1]*Math.cos(d[0]*t);a.push([.5+r*.5*Math.cos(t)/1.0,.5+r*.5*Math.sin(t)/1.0]);}return a;}
+  function pts(d){var a=[];for(var i=0;i<N;i++){var t=i/N*Math.PI*2,r=d[2]+d[1]*Math.cos(d[0]*t);a.push([.5+r*.5*Math.cos(t),.5+r*.5*Math.sin(t)]);}return a;}
   var shapes=defs.map(pts), cur=0, from=shapes[0];
   function draw(p){path.setAttribute('d','M'+p.map(function(q){return q[0].toFixed(4)+','+q[1].toFixed(4)}).join('L')+'Z');}
   draw(shapes[0]);
@@ -241,7 +307,6 @@ h2{font-size:1.9rem;font-weight:750;font-stretch:112%;letter-spacing:-.01em;marg
     requestAnimationFrame(step);
   });
 })();
-
 </script>
 </body>
 </html>

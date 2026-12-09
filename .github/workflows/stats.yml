@@ -1,0 +1,116 @@
+name: Update follower stats
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch follower counts
+        env:
+          YT_HANDLE: ZuanHinh
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: |
+          cat > /tmp/update.mjs <<'EOF'
+          import fs from 'node:fs';
+
+          const UA = 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36';
+          const TIKTOK = 'zuanhinh';
+          const FACEBOOK = 'ZuanHinhOfficial';
+          const YT_HANDLE = process.env.YT_HANDLE || 'ZuanHinh';
+
+          // "1,234" -> 1234, "2.3M" -> 2300000
+          function parse(text) {
+            const m = /^([\d,]*\.?\d+)\s*([KMB])?$/i.exec(String(text).trim());
+            if (!m) return null;
+            const n = parseFloat(m[1].replace(/,/g, ''));
+            const mult = { K: 1e3, M: 1e6, B: 1e9 }[(m[2] || '').toUpperCase()] || 1;
+            return Math.round(n * mult);
+          }
+
+          async function page(url, headers = {}) {
+            const r = await fetch(url, {
+              headers: { 'user-agent': UA, 'accept-language': 'en-US,en;q=0.9', ...headers },
+              redirect: 'follow',
+            });
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.text();
+          }
+
+          const sources = {
+            async tiktok() {
+              const h = await page('https://www.tiktok.com/@' + TIKTOK);
+              const m = /"stats":\{[^}]*?"followerCount":(\d+)/.exec(h) || /"followerCount":(\d+)/.exec(h);
+              if (!m) throw new Error('followerCount not found');
+              return Number(m[1]);
+            },
+            async facebook() {
+              const h = await page('https://www.facebook.com/' + FACEBOOK, {
+                'user-agent': 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)',
+              });
+              let m = /"follower_count":(\d+)/.exec(h);
+              if (m) return Number(m[1]);
+              m = /([\d.,]+\s?[KMB]?)\s+followers/i.exec(h);
+              if (m) {
+                const n = parse(m[1].replace(/\s/g, ''));
+                if (n !== null) return n;
+              }
+              throw new Error('followers not found (Facebook may be blocking this request)');
+            },
+            async youtube() {
+              if (process.env.YT_API_KEY) {
+                const u = 'https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=%40' +
+                  YT_HANDLE + '&key=' + process.env.YT_API_KEY;
+                const j = JSON.parse(await page(u));
+                const c = j.items && j.items[0] && j.items[0].statistics && j.items[0].statistics.subscriberCount;
+                if (c !== undefined) return Number(c);
+              }
+              const h = await page('https://www.youtube.com/@' + YT_HANDLE, { cookie: 'CONSENT=YES+1; SOCS=CAI' });
+              const m = /([\d.,]+\s?[KMB]?)\s+subscribers?/i.exec(h);
+              if (!m) throw new Error('subscribers not found');
+              const n = parse(m[1].replace(/\s/g, ''));
+              if (n === null) throw new Error('cannot parse ' + m[1]);
+              return n;
+            },
+          };
+
+          let prev = {};
+          try { prev = JSON.parse(fs.readFileSync('stats.json', 'utf8')); } catch {}
+          const next = { ...prev };
+
+          for (const [k, fn] of Object.entries(sources)) {
+            try {
+              next[k] = await fn();
+              console.log(k + ': ' + next[k]);
+            } catch (e) {
+              console.log(k + ': failed (' + e.message + '); keeping ' + (prev[k] ?? 'null'));
+              if (next[k] === undefined) next[k] = null;
+            }
+          }
+
+          const changed = ['tiktok', 'facebook', 'youtube'].some((k) => next[k] !== prev[k]);
+          if (changed || !fs.existsSync('stats.json')) {
+            next.updated = new Date().toISOString();
+            fs.writeFileSync('stats.json', JSON.stringify(next, null, 2) + '\n');
+          }
+          EOF
+          node /tmp/update.mjs
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats.json
+          git diff --cached --quiet || (git commit -m "Update stats" && git push)
