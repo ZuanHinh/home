@@ -78,17 +78,25 @@ jobs:
                 if (c !== undefined) return Number(c);
               }
               const h = await page('https://www.youtube.com/@' + YT_HANDLE, { cookie: 'CONSENT=YES+1; SOCS=CAI' });
-              const m = /([\d.,]+\s?[KMB]?)\s+subscribers?/i.exec(h);
-              if (!m) throw new Error('subscribers not found');
-              const n = parse(m[1].replace(/\s/g, ''));
-              if (n === null) throw new Error('cannot parse ' + m[1]);
+              const all = [...h.matchAll(/([\d.,]+\s?[KMB]?)\s+subscribers?/gi)].map((x) => x[1]);
+              console.log('youtube candidates: ' + JSON.stringify(all.slice(0, 12)));
+              // Only trust the subscriber text that follows this channel's own @handle
+              // (ignores other channels shown on the page).
+              const esc = YT_HANDLE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+              const own = new RegExp('@' + esc + '"[\\s\\S]{0,600}?"([\\d.,]+\\s?[KMB]?)\\s+subscribers?', 'i').exec(h);
+              if (!own) throw new Error('own-channel subscribers not found; candidates: ' + all.slice(0, 5).join(' | '));
+              const n = parse(own[1].replace(/\s/g, ''));
+              if (n === null) throw new Error('cannot parse ' + own[1]);
               return n;
             },
           };
 
           let prev = {};
           try { prev = JSON.parse(fs.readFileSync('stats.json', 'utf8')); } catch {}
-          const next = { ...prev };
+          // v2: discard values saved by the older, less accurate version
+          const reset = prev.v !== 2;
+          if (reset) prev = {};
+          const next = { ...prev, v: 2 };
 
           for (const [k, fn] of Object.entries(sources)) {
             try {
@@ -100,7 +108,7 @@ jobs:
             }
           }
 
-          const changed = ['tiktok', 'facebook', 'youtube'].some((k) => next[k] !== prev[k]);
+          const changed = reset || ['tiktok', 'facebook', 'youtube'].some((k) => next[k] !== prev[k]);
           if (changed || !fs.existsSync('stats.json')) {
             next.updated = new Date().toISOString();
             fs.writeFileSync('stats.json', JSON.stringify(next, null, 2) + '\n');

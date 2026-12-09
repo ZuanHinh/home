@@ -178,7 +178,7 @@ h2{font-size:1.9rem;font-weight:750;font-stretch:112%;letter-spacing:-.01em;marg
         <svg class="i"><use href="#i-facebook"/></svg>
         <span><b>Facebook</b><small data-k="facebook">…</small></span>
       </a>
-      <a class="social" href="https://www.youtube.com/@ZuanHinhOfficial" target="_blank" rel="noopener">
+      <a class="social" href="https://www.youtube.com/@ZuanHinh" target="_blank" rel="noopener">
         <svg class="i"><use href="#i-youtube"/></svg>
         <span><b>YouTube</b><small data-k="youtube">…</small></span>
       </a>
@@ -266,14 +266,15 @@ var T={
 /* Số người theo dõi: đọc stats.json (do GitHub Actions cập nhật định kỳ) */
 (function(){
   var keys=['tiktok','facebook','youtube'];
-  function fmt(n){
-    return n<10000?n.toLocaleString(L):new Intl.NumberFormat(L,{notation:'compact',maximumFractionDigits:1}).format(n);
+  function fmt(n,k){
+    if(n<1000||(k!=='youtube'&&n<10000))return n.toLocaleString(L);
+    return new Intl.NumberFormat(L,{notation:'compact',maximumFractionDigits:k==='youtube'?2:1}).format(n);
   }
   function render(d){
     keys.forEach(function(k){
       var el=document.querySelector('[data-k="'+k+'"]');
       var n=d&&typeof d[k]==='number'?d[k]:null;
-      el.textContent=n===null?'—':fmt(n)+' '+T[L].unit[k];
+      el.textContent=n===null?'—':fmt(n,k)+' '+T[L].unit[k];
     });
   }
   function load(){
