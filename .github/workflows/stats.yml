@@ -20,7 +20,7 @@ jobs:
 
       - name: Fetch follower counts
         env:
-          YT_HANDLE: ZuanHinh
+          YT_HANDLE: ZuanHinhOfficial
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: |
           cat > /tmp/update.mjs <<'EOF'
@@ -29,7 +29,7 @@ jobs:
           const UA = 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36';
           const TIKTOK = 'zuanhinh';
           const FACEBOOK = 'ZuanHinhOfficial';
-          const YT_HANDLE = process.env.YT_HANDLE || 'ZuanHinh';
+          const YT_HANDLE = process.env.YT_HANDLE || 'ZuanHinhOfficial';
 
           // "1,234" -> 1234, "2.3M" -> 2300000
           function parse(text) {
